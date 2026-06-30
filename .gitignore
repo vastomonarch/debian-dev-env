@@ -1,0 +1,27 @@
+# ============================================================================
+# .gitignore: Git version control exclusions
+# ============================================================================
+
+# Environment files (secrets)
+.env
+.env.*
+!.env.example
+
+# Docker
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# SSH keys (never commit)
+id_*
+*.pub
+authorized_keys
