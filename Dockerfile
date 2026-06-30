@@ -1,6 +1,7 @@
 # ============================================================================
 # Dockerfile: Debian 13 Development Environment with SSH
 # A production-quality, reusable base image that behaves like a lightweight VPS.
+# Compatible with Railway, CodeSandbox, or any Docker host.
 # ============================================================================
 FROM debian:13-slim
 
@@ -9,7 +10,7 @@ FROM debian:13-slim
 # ============================================================================
 LABEL maintainer="developer"
 LABEL description="Debian 13 development environment with SSH access"
-LABEL version="1.0"
+LABEL version="1.1"
 
 # ============================================================================
 # Environment variables for configurability
@@ -21,9 +22,13 @@ ENV DEV_USER=${DEV_USER}
 ENV DEV_PASSWORD=${DEV_PASSWORD}
 
 # SSH configuration
+# Railway: uses port 22 for TCP proxying (SSH)
 ENV SSH_PORT=22
 ENV SSH_PASSWORD_AUTH=yes
 ENV DEBIAN_FRONTEND=noninteractive
+
+# Railway compatibility: ignore PORT env var (SSH doesn't use HTTP)
+ENV PORT=22
 
 # ============================================================================
 # System updates and package installation
@@ -85,7 +90,7 @@ RUN cat > /etc/ssh/sshd_config.d/dev-env.conf << 'EOF'
 # SSH Configuration for Development Environment
 # ============================================================================
 
-# Network
+# Network - Railway TCP proxy expects port 22
 Port 22
 ListenAddress 0.0.0.0
 
@@ -100,7 +105,7 @@ MaxAuthTries 3
 ClientAliveInterval 300
 ClientAliveCountMax 2
 
-# Disable unnecessary features
+# Disable unnecessary features (not available in containers)
 X11Forwarding no
 AllowTcpForwarding no
 AllowAgentForwarding no

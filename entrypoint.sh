@@ -2,6 +2,7 @@
 # ============================================================================
 # entrypoint.sh: Container startup script
 # Handles SSH key generation, permission fixes, and sshd startup.
+# Compatible with Railway, CodeSandbox, or any Docker host.
 # ============================================================================
 
 set -e
@@ -13,6 +14,10 @@ DEV_USER="${DEV_USER:-developer}"
 DEV_PASSWORD="${DEV_PASSWORD:-developer}"
 SSH_PORT="${SSH_PORT:-22}"
 SSH_PASSWORD_AUTH="${SSH_PASSWORD_AUTH:-yes}"
+
+# Railway compatibility: PORT env var is set by Railway but we use SSH_PORT
+# Ignore PORT to avoid confusion
+unset PORT 2>/dev/null || true
 
 # ============================================================================
 # Create required runtime directories
@@ -90,6 +95,9 @@ echo ""
 echo "  User:        ${DEV_USER}"
 echo "  SSH Port:    ${SSH_PORT}"
 echo "  Password:    ${SSH_PASSWORD_AUTH} (for testing)"
+echo ""
+echo "  Railway:     TCP proxy on port ${SSH_PORT}"
+echo "  Cloudflare:  Add cloudflared for Zero Trust SSH"
 echo ""
 echo "  To connect:"
 echo "    ssh ${DEV_USER}@localhost -p ${SSH_PORT}"

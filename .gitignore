@@ -2,7 +2,7 @@
 # .gitignore: Git version control exclusions
 # ============================================================================
 
-# Environment files (secrets)
+# Environment files (NEVER commit secrets)
 .env
 .env.*
 !.env.example
@@ -21,7 +21,11 @@ Thumbs.db
 *.swo
 *~
 
-# SSH keys (never commit)
+# SSH keys (NEVER commit)
 id_*
 *.pub
 authorized_keys
+
+# Logs
+*.log
+logs/
